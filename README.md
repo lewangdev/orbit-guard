@@ -1,5 +1,7 @@
 # 星锤坦克 · Orbit Guard
 
+[English guide](README.en.md)
+
 <img align="right" src="assets/orbit-guard.gif" width="240" alt="电脑模拟画面。金色坦克穿过砖墙，拾取星锤，在旋转中扫开一条路。">
 
 开着金色坦克，在砖墙迷宫里保护底部的鹰徽。七道弧形弹幕会自动向前发射，打碎红砖。拾到青色锤子后，一颗带链条的银色星锤会绕车飞旋，扫开钢墙、击退敌车，还能挡掉碰到的红色光弹。
@@ -41,6 +43,18 @@
 ```
 
 构建脚本调用完整的 `tools/validate.sh`，从 `sdkconfig.defaults` 生成独立配置。产物 `build/FoloToy-AI-Passport-full.bin` 是用于地址 `0x0` 的合并镜像。匹配的 ELF、MAP 和分区信息保存在 `build/firmware/<sha256>/`。写入完整镜像会替换设备现有玩法，可能重置设置和纪录。
+
+## 英文版
+
+默认构建为中文。英文界面、状态提示和串口日志可单独构建，输出位于 `build/en/`，与中文文件分开保存。
+
+```sh
+ORBIT_LANG=en ./tools/validate.sh --static
+ORBIT_LANG=en ./tools/preview.sh
+ORBIT_LANG=en ./tools/build.sh
+```
+
+英文版的完整固件是 `build/en/FoloToy-AI-Passport-full.bin`。英文文字素材已包含在项目中，需要重新生成时运行 `python3 -B tools/lettering.py --en`。
 
 ## 代码和美术
 

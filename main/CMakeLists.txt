@@ -4,3 +4,7 @@ idf_component_register(
     PRIV_INCLUDE_DIRS "../components/bsp/src"
     REQUIRES bsp esp_lcd esp_timer esp_hw_support esp_system nvs_flash
 )
+
+if(ORBIT_EN)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE ORBIT_EN=1)
+endif()

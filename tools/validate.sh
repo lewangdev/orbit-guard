@@ -3,7 +3,13 @@ set -euo pipefail
 repo_root="$(cd -- "$(dirname -- "$0")/.." && pwd)"
 mode="${1:---all}"
 export PYTHONDONTWRITEBYTECODE=1
-output="$repo_root/build"
+case "${ORBIT_LANG:-zh}" in
+    zh) english=0; output=build ;;
+    en) english=1; output=build/en ;;
+    *) echo "Set ORBIT_LANG to zh or en." >&2; exit 2 ;;
+esac
+output="$repo_root/$output"
+
 usage() {
     echo "Usage: $0 [--all|--static|--firmware]" >&2
 }
@@ -16,7 +22,7 @@ run_static_checks() (
     compile() {
         local name="$1"
         shift
-        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -O2 "tests/test_${name}.c" "$@" -o "$test_dir/$name"
+        "${CC:-cc}" -DORBIT_EN="$english" -DORBIT_LOG_EN="$english" -std=c11 -Wall -Wextra -Werror -O2 "tests/test_${name}.c" "$@" -o "$test_dir/$name"
         "$test_dir/$name"
     }
     compile game -Imain main/game.c
@@ -48,7 +54,7 @@ run_firmware_checks() (
 
     SDKCONFIG_DEFAULTS="${repo_root}/sdkconfig.defaults" \
         idf.py -B "${validation_build_dir}" \
-        -D "SDKCONFIG=${validation_build_dir}/sdkconfig" build
+        -D "ORBIT_EN=$english" -D "SDKCONFIG=${validation_build_dir}/sdkconfig" build
     idf.py -B "${validation_build_dir}" merge-bin \
         -o "${validation_build_dir}/FoloToy-AI-Passport-full.bin"
     python3 tools/verify_firmware.py "${validation_build_dir}"

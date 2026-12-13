@@ -6,7 +6,13 @@
 #include "orbit_sprites.inc"
 #include "orbit_hero.inc"
 typedef struct {int w,h;const uint8_t *a;} caption_t;
+#if defined(ORBIT_EN) && ORBIT_EN
+#include "letters_en.inc"
+enum { ENGLISH=1 };
+#else
 #include "letters.inc"
+enum { ENGLISH=0 };
+#endif
 
 #define RGB(c) (uint16_t)((((c)>>16)&0xf8) | (((c)>>13)&7) | (((c)<<3)&0xe000) | (((c)<<5)&0x1f00))
 #define INK RGB(0x080f1d)
@@ -114,7 +120,7 @@ static void button(band p,const caption_t *label,int top) {
     panel(p,44,top+3,152,32,RGB(0x9b382c));
     panel(p,44,top,152,31,GOLD);
     rect(p,48,top,144,2,RGB(0xffeb94));
-    text(p,label,120,top+6,INK);
+    text(p,label,120,top+(ENGLISH?(32-label->h)/2:6),INK);
     for (int i=-4;i<=4;i++) {
         rect(p,59,top+15+i,6-abs(i),1,INK);
         rect(p,175+abs(i),top+15+i,6-abs(i),1,INK);
@@ -129,8 +135,9 @@ static void modes(band p,const game_t *g,int top) {
         rect(p,x+8,top+4,2,10,INK);
         for (int i=0;i<5;i++) rect(p,x+8-i,top+9+d*(i-5),2+i*2,1,INK);
     }
-    text(p,g->motion?&txt_tilt:&txt_keys,76,top+2,WHITE);
-    text(p,g->muted?&txt_mute:&txt_audio,175,top+2,WHITE);
+    int y=top+(ENGLISH?3:2);
+    text(p,g->motion?&txt_tilt:&txt_keys,ENGLISH?77:76,y,WHITE);
+    text(p,g->muted?&txt_mute:&txt_audio,ENGLISH?181:175,y,WHITE);
 }
 static void logo(band p) {
     const caption_t *m=&txt_logo;
@@ -152,7 +159,7 @@ static void logo(band p) {
             }
         }
     }
-    cross(p,36,55,5,WHITE);cross(p,203,85,4,WHITE);
+    cross(p,ENGLISH?23:36,55,5,WHITE);cross(p,ENGLISH?218:203,85,4,WHITE);
 }
 static void skyline(band p) {
     for (int y=p.t;y<mn(p.b,201);y++) {
@@ -268,16 +275,17 @@ static void hud(band p,const scene_t *s) {
     uint16_t color=g->orbit?JADE:g->ice?SKY:g->star?GOLD:g->guard?PINK:SKY;
     if (type>=0) sprite(p,pix_drop[type],16,16,83,287,NORTH,1);
     else for (int i=0;i<3;i++) rect(p,78+4*i,284+abs(i-1)*2,2,5,color);
-    text(p,m,121,280,color);
+    text(p,m,121,ENGLISH?282:280,color);
     rect(p,150,284,76,6,EDGE);rect(p,150,284,amount,6,color);
     for (int i=1;i<8;i++) rect(p,150+i*10-3,284,1,6,INK);
     if (threatened(g) && g->phase==PLAY) {
-        text(p,&txt_danger,120,300,g->t%28<14?PINK:GOLD);
-        for (int i=0;i<2;i++) {
-            rect(p,84+i*70,301,3,7,PINK);
-            rect(p,84+i*70,310,3,2,PINK);
+        text(p,&txt_danger,120,ENGLISH?302:300,g->t%28<14?PINK:GOLD);
+        int half=txt_danger.w/2+11;
+        for (int i=-1;i<=1;i+=2) {
+            rect(p,119+i*half,301,3,7,PINK);
+            rect(p,119+i*half,310,3,2,PINK);
         }
-    } else text(p,g->motion?&txt_tilt_run:&txt_key_run,120,300,STEELBLUE);
+    } else text(p,g->motion?&txt_tilt_run:&txt_key_run,120,ENGLISH?299:300,STEELBLUE);
 }
 static void corners(band p,int x,int y,int radius,uint16_t c) {
     for (int a=-1;a<=1;a+=2) for (int b=-1;b<=1;b+=2) {
@@ -412,9 +420,9 @@ static void overlay(band p,const game_t *g) {
         text(p,g->motion_lost?&txt_busy:g->motion?&txt_ready_tilt:&txt_ready_keys,120,116,WHITE);
         modes(p,g,148);
     } else {
-        text(p,&txt_score,68,115,STEELBLUE);
+        text(p,&txt_score,68,ENGLISH?117:115,STEELBLUE);
         num(p,g->score,183,115,5,2,WHITE);
-        text(p,g->personal_best?&txt_new:&txt_best,68,145,g->personal_best?GOLD:STEELBLUE);
+        text(p,g->personal_best?&txt_new:&txt_best,68,ENGLISH?147:145,g->personal_best?GOLD:STEELBLUE);
         num(p,g->best,183,145,5,2,GOLD);
     }
     button(p,pause?&txt_more:clear?&txt_next:&txt_retry,180);
