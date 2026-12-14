@@ -8,7 +8,7 @@ Pilot a gold tank through three brick mazes and defend the eagle at the bottom o
 
 ## Play
 
-1. On the title screen, press **Up** to switch controls and **Down** to toggle sound. Press **OK** to start. No internet connection is needed.
+1. On the title screen, press **Up** to switch controls and tap **Down** to toggle sound. Press **OK** to start. No internet connection is needed.
 2. **Tilt** is selected when the motion sensor is available. Hold the device nearly flat with the screen facing up until calibration finishes. Tilt in the direction you want to go. Return to the starting angle to stop. When stopped, press Up to turn left or Down to turn right.
 3. In **Buttons** mode, the tank moves forward automatically. Up turns left and Down turns right. Tap OK to stop or start moving again. You can still turn and fire while stopped.
 4. To pause, press **OK** in Tilt mode or hold **OK** in Buttons mode. While paused, change controls or sound, press OK to resume or hold OK to return to the title screen.
@@ -16,6 +16,18 @@ Pilot a gold tank through three brick mazes and defend the eagle at the bottom o
 <br clear="right">
 
 Each wave brings 20 rivals. Defeat them and press OK to advance. The run ends if you lose all your hearts or the eagle takes a hit. Your best score is saved at the end of the run.
+
+## Settings
+
+On the title, pause, level clear or results screen, **hold Down** for half a second. Tap OK to cycle through the options. Use Up and Down to adjust the selected value. **Hold OK** to save and return. The game remembers your choices after a restart.
+
+- Brightness changes immediately, from 10% to 100% (default 80%).
+- Volume ranges from 0% to 100% (default 70%). Listen for a sample sound as you adjust it. Choose 0% to mute.
+- Set the display to turn off after 15 or 30 seconds, 1, 2 or 5 minutes of inactivity, or choose Never. The default is 1 minute. The screen stays on during battle.
+
+Press Up, Down or OK once to wake the screen. This first press has no other effect. If saving fails, hold OK again to retry. A second failure returns you to the game with your changes in effect for this session only.
+
+Run `./tools/preview_settings.sh` with a C compiler and FFmpeg to render previews in `build/settings/`.
 
 ## Pickups and warnings
 
